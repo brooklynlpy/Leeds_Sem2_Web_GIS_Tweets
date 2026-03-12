@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hurricane Sandy Tweets Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="script.js"></script>
+</head>
+
+<body onload="initialize()">
+    <div class="page">
+        <header class="hero">
+            <h1>Hurricane Sandy Tweets Map</h1>
+            <p>
+                Web map of tweets stored in PostgreSQL and retrieved asynchronously with AJAX.
+            </p>
+        </header>
+
+        <section class="controls">
+            <div class="control-row">
+                <label for="daySelect">Day</label>
+                <select id="daySelect">
+                    <option value="">All</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                </select>
+
+                <label for="keywordInput">Keyword</label>
+                <input type="text" id="keywordInput" placeholder="e.g. hurricane">
+
+                <button onclick="fetchData()">Fetch Data</button>
+                <button onclick="clearData()">Clear Map</button>
+                <button onclick="resetFilters()">Reset Filters</button>
+            </div>
+
+            <div id="statusBox">Map loaded. Choose filters and click Fetch Data.</div>
+        </section>
+
+        <section class="map-panel">
+            <div id="mapdiv"></div>
+        </section>
+    </div>
+</body>
+</html>
